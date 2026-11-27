@@ -22,34 +22,12 @@ from sklearn.metrics import (
     roc_curve,
 )
 
-from src.models.transfer_learning import ResNet50Preprocess
-
 sns.set_theme(style="whitegrid", context="notebook")
 
 
 def load_saved_classifier(model_path: str | Path) -> tf.keras.Model:
-    """Load a saved Keras classifier across both Keras 2 (TF 2.15) and Keras 3 (TF 2.16+)."""
-    try:
-        return tf.keras.models.load_model(
-            str(model_path),
-            custom_objects={"ResNet50Preprocess": ResNet50Preprocess},
-            safe_mode=False,
-        )
-    except (TypeError, ModuleNotFoundError, ValueError):
-        import tf_keras
-
-        class _LegacyResNet50Preprocess(tf_keras.layers.Layer):
-            def call(self, inputs):
-                return tf_keras.applications.resnet50.preprocess_input(inputs * 255.0)
-
-        tf_keras.utils.get_custom_objects()["aerial_cls>ResNet50Preprocess"] = (
-            _LegacyResNet50Preprocess
-        )
-        return tf_keras.models.load_model(
-            str(model_path),
-            custom_objects={"ResNet50Preprocess": _LegacyResNet50Preprocess},
-            compile=False,
-        )
+    """Load a saved Keras classifier (pure built-in layers, safe_mode compatible)."""
+    return tf.keras.models.load_model(str(model_path), compile=False)
 
 
 def plot_training_history(

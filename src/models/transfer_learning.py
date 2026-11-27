@@ -4,16 +4,23 @@ from __future__ import annotations
 
 from typing import Tuple
 
+import numpy as np
 import tensorflow as tf
 
 
-@tf.keras.utils.register_keras_serializable(package="aerial_cls")
-class ResNet50Preprocess(tf.keras.layers.Layer):
-    """Convert [0, 1] RGB tensors into ResNet50 Caffe-mode BGR zero-centered tensors."""
-
-    def call(self, inputs: tf.Tensor) -> tf.Tensor:
-        scaled = inputs * 255.0
-        return tf.keras.applications.resnet50.preprocess_input(scaled)
+def _apply_resnet50_preprocess(inputs: tf.Tensor) -> tf.Tensor:
+    """Convert [0, 1] RGB tensors into ResNet50 BGR zero-centered tensors via Conv2D."""
+    pre_conv = tf.keras.layers.Conv2D(
+        3, kernel_size=1, use_bias=True, trainable=False, name="resnet_preprocess_conv"
+    )
+    out = pre_conv(inputs)
+    kernel = np.zeros((1, 1, 3, 3), dtype="float32")
+    kernel[0, 0, 0, 2] = 255.0
+    kernel[0, 0, 1, 1] = 255.0
+    kernel[0, 0, 2, 0] = 255.0
+    bias = np.array([-103.939, -116.779, -123.68], dtype="float32")
+    pre_conv.set_weights([kernel, bias])
+    return out
 
 
 def _compile_binary_model(model: tf.keras.Model, learning_rate: float) -> tf.keras.Model:
@@ -52,7 +59,7 @@ def build_transfer_model(
         )
         display_name = "EfficientNetB0"
     elif name_key == "resnet50":
-        x = ResNet50Preprocess(name="resnet_preprocess")(inputs)
+        x = _apply_resnet50_preprocess(inputs)
         base_model = tf.keras.applications.ResNet50(
             include_top=False, weights="imagenet", input_shape=input_shape
         )

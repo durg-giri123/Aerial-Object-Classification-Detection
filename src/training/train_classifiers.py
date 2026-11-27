@@ -11,7 +11,6 @@ import tensorflow as tf
 
 from src.models.custom_cnn import build_custom_cnn
 from src.models.transfer_learning import (
-    ResNet50Preprocess,
     build_transfer_model,
     unfreeze_for_finetuning,
 )
@@ -148,11 +147,7 @@ def train_single_classifier(
 
     # Ensure best checkpoint is saved cleanly without optimizer state (<100 MB for GitHub)
     if ckpt_path.exists():
-        best_loaded = tf.keras.models.load_model(
-            ckpt_path,
-            custom_objects={"ResNet50Preprocess": ResNet50Preprocess},
-            safe_mode=False,
-        )
+        best_loaded = tf.keras.models.load_model(ckpt_path, safe_mode=False)
         infer_model = tf.keras.Model(
             best_loaded.inputs, best_loaded.outputs, name=best_loaded.name
         )

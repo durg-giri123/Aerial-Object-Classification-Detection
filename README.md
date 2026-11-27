@@ -1,5 +1,7 @@
 # Aerial Object Classification & YOLOv8 Detection (Bird vs. Drone)
 
+**Live Deployed App:** https://aerial-object-classification-detection-bvnabkxafuvtzlkdiguo4k.streamlit.app/
+
 An end-to-end Deep Learning & Computer Vision system for **aerial surveillance, wildlife protection, and airspace security** that classifies aerial imagery into **Bird** vs. **Drone** (Custom CNN + Transfer Learning) and performs real-time **YOLOv8 object detection** with bounding-box localization, deployed in an interactive **Streamlit** web app.
 
 ---

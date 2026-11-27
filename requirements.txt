@@ -1,5 +1,4 @@
 tensorflow>=2.16.0
-tf-keras>=2.16.0
 torch>=2.0.0
 torchvision>=0.15.0
 ultralytics>=8.1.0
