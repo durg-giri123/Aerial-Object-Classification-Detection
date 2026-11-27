@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 import time
 from pathlib import Path
@@ -15,6 +16,12 @@ from PIL import Image
 from src.config import load_config
 from src.evaluation.evaluate_classifiers import load_saved_classifier
 from src.models.yolo_detector import run_yolo_inference_on_image
+
+_IMAGE_WIDTH_KW = (
+    {"use_container_width": True}
+    if "use_container_width" in inspect.signature(st.image).parameters
+    else {"use_column_width": True}
+)
 
 st.set_page_config(
     page_title="Aerial Object Classification & YOLOv8 Detection",
@@ -170,7 +177,7 @@ def main() -> None:
 
             with col_left:
                 st.subheader("Image Classification (224x224)")
-                st.image(input_image, caption=source_caption, use_column_width=True)
+                st.image(input_image, caption=source_caption, **_IMAGE_WIDTH_KW)
 
                 if mode != "YOLOv8 Detection Only" and selected_cls_label:
                     cls_model = get_classifier(str(classifiers[selected_cls_label]))
@@ -206,7 +213,7 @@ def main() -> None:
                     st.image(
                         det_out["annotated_image"],
                         caption=f"YOLOv8 Detections ({len(det_out['detections'])} found)",
-                        use_column_width=True,
+                        **_IMAGE_WIDTH_KW,
                     )
                     birds_n = sum(1 for d in det_out["detections"] if d["class_name"].lower() == "bird")
                     drones_n = sum(1 for d in det_out["detections"] if d["class_name"].lower() == "drone")
@@ -256,7 +263,7 @@ def main() -> None:
         idx = 0
         for title, path in fig_files:
             if path.exists():
-                cols[idx % 2].image(str(path), caption=title, use_column_width=True)
+                cols[idx % 2].image(str(path), caption=title, **_IMAGE_WIDTH_KW)
                 idx += 1
 
     with tab_yolo:
