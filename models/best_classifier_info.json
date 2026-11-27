@@ -1,0 +1,28 @@
+{
+  "best_model_key": "resnet50",
+  "best_model_path": "models/best_classifier.keras",
+  "classes": [
+    "bird",
+    "drone"
+  ],
+  "metrics": {
+    "model_key": "resnet50",
+    "test_accuracy": 0.986,
+    "test_precision": 0.9892,
+    "test_recall": 0.9787,
+    "test_f1": 0.984,
+    "test_macro_f1": 0.9858,
+    "test_roc_auc": 0.9995,
+    "training_time_sec": 43583.86,
+    "epochs_completed": 10,
+    "inference_ms_per_image": 31.99,
+    "model_size_mb": 91.55
+  },
+  "mcnemar_vs_custom_cnn": {
+    "model_a": "custom_cnn",
+    "model_b": "resnet50",
+    "n01": 3,
+    "n10": 35,
+    "p_value": 6.677873898297548e-08
+  }
+}

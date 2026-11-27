@@ -1,0 +1,8 @@
+train: C:/Users/DURGESH/OneDrive - galgotiasuniversity.edu.in/Desktop/Aerial Object Classification - Detection/object detection dataset/train-20261126T135337Z-1-001/train/images
+val: C:/Users/DURGESH/OneDrive - galgotiasuniversity.edu.in/Desktop/Aerial Object Classification - Detection/object detection dataset/valid-20261126T134818Z-1-001/valid/images
+test: C:/Users/DURGESH/OneDrive - galgotiasuniversity.edu.in/Desktop/Aerial Object Classification - Detection/object detection dataset/test-20261126T134809Z-1-001/test/images
+
+nc: 2
+names:
+  0: Bird
+  1: Drone

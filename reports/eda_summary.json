@@ -1,0 +1,116 @@
+{
+  "classification_audit": {
+    "splits": {
+      "train": {
+        "counts": {
+          "bird": 1414,
+          "drone": 1248
+        },
+        "total": 2662,
+        "imbalance_ratio": 1.133
+      },
+      "valid": {
+        "counts": {
+          "bird": 217,
+          "drone": 225
+        },
+        "total": 442,
+        "imbalance_ratio": 1.037
+      },
+      "test": {
+        "counts": {
+          "bird": 121,
+          "drone": 94
+        },
+        "total": 215,
+        "imbalance_ratio": 1.287
+      }
+    },
+    "total_images": 3319,
+    "corrupt_files": [],
+    "resolution_summary": {
+      "min_width": 416,
+      "max_width": 416,
+      "median_width": 416,
+      "min_height": 416,
+      "max_height": 416,
+      "median_height": 416
+    }
+  },
+  "detection_audit": {
+    "splits": {
+      "train": {
+        "num_images": 2728,
+        "num_labels": 2728,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "empty_label_files": 66,
+        "total_boxes": 3923,
+        "boxes_by_class_id": {
+          "0": 2566,
+          "1": 1357
+        },
+        "avg_boxes_per_image": 1.438,
+        "max_boxes_per_image": 22
+      },
+      "valid": {
+        "num_images": 448,
+        "num_labels": 448,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "empty_label_files": 6,
+        "total_boxes": 663,
+        "boxes_by_class_id": {
+          "0": 414,
+          "1": 249
+        },
+        "avg_boxes_per_image": 1.48,
+        "max_boxes_per_image": 27
+      },
+      "test": {
+        "num_images": 224,
+        "num_labels": 224,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "empty_label_files": 9,
+        "total_boxes": 273,
+        "boxes_by_class_id": {
+          "0": 177,
+          "1": 96
+        },
+        "avg_boxes_per_image": 1.219,
+        "max_boxes_per_image": 10
+      }
+    },
+    "total_images": 3400,
+    "total_boxes": 4859,
+    "corrupt_images": [],
+    "label_issues_count": 0,
+    "label_issues_sample": []
+  },
+  "statistical_tests": {
+    "train_class_balance_chisquare": {
+      "statistic": 10.3516,
+      "p_value": 0.001293614363049433,
+      "interpretation": "Significant class imbalance in train split (use class weights)."
+    },
+    "brightness_mannwhitney_u": {
+      "statistic": 739945.5,
+      "p_value": 1.2031329024652072e-116,
+      "bird_median": 0.4655,
+      "drone_median": 0.6253
+    },
+    "blue_channel_mannwhitney_u": {
+      "statistic": 769059.0,
+      "p_value": 2.4619515858915326e-106,
+      "bird_median": 0.4429,
+      "drone_median": 0.6635
+    },
+    "yolo_bbox_area_mannwhitney_u": {
+      "statistic": 1362226.5,
+      "p_value": 2.6737791170758463e-177,
+      "bird_median_area": 0.05349,
+      "drone_median_area": 0.30071
+    }
+  }
+}

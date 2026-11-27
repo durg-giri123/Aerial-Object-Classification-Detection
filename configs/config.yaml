@@ -1,0 +1,54 @@
+project:
+  name: "Aerial Object Classification & Detection"
+  seed: 42
+  classes: ["bird", "drone"]
+
+paths:
+  classification:
+    train_dir: "Classification Dataset/train-20261126T134632Z-1-001/train"
+    valid_dir: "Classification Dataset/valid-20261126T134525Z-1-001/valid"
+    test_dir: "Classification Dataset/test-20261126T134354Z-1-001/test"
+  detection:
+    train_images: "object detection dataset/train-20261126T135337Z-1-001/train/images"
+    train_labels: "object detection dataset/train-20261126T135337Z-1-001/train/labels"
+    valid_images: "object detection dataset/valid-20261126T134818Z-1-001/valid/images"
+    valid_labels: "object detection dataset/valid-20261126T134818Z-1-001/valid/labels"
+    test_images: "object detection dataset/test-20261126T134809Z-1-001/test/images"
+    test_labels: "object detection dataset/test-20261126T134809Z-1-001/test/labels"
+    yolo_data_yaml: "configs/yolo_data.yaml"
+  outputs:
+    models_dir: "models"
+    reports_dir: "reports"
+    figures_dir: "reports/figures"
+    yolo_runs_dir: "models/yolo_runs"
+
+classification:
+  image_size: [224, 224]
+  batch_size: 32
+  epochs_custom_cnn: 14
+  epochs_transfer_head: 5
+  epochs_transfer_finetune: 5
+  learning_rate_cnn: 0.0005
+  learning_rate_head: 0.0005
+  learning_rate_finetune: 0.00005
+  early_stopping_patience: 3
+  reduce_lr_patience: 2
+  augmentation:
+    rotation_factor: 0.1
+    zoom_factor: 0.15
+    brightness_factor: 0.15
+    contrast_factor: 0.1
+    horizontal_flip: true
+    crop_min_scale: 0.85
+
+detection:
+  model_weights: "yolov8n.pt"
+  imgsz: 416
+  epochs: 12
+  patience: 4
+  batch: 16
+  workers: 0
+  cache: "ram"
+  freeze: 10
+  conf_threshold: 0.25
+  iou_threshold: 0.45
